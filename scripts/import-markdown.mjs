@@ -67,10 +67,11 @@ function parseMarkdown(markdown, filename) {
   const ingredientGroups = [];
   let group = { name: '', items: [] };
   for (const line of sections.Ingredients ?? []) {
-    const groupMatch = line.match(/^\*\*(.+)\*\*$/);
+    const groupMatch = line.match(/^\*\*(.+?)\*\*(?:\s+(\(.+\)))?$/);
     if (groupMatch) {
       if (group.items.length || group.name) ingredientGroups.push(group);
-      group = { name: groupMatch[1].trim(), items: [] };
+      const suffix = groupMatch[2] ? ` ${groupMatch[2].trim()}` : '';
+      group = { name: `${groupMatch[1].trim()}${suffix}`, items: [] };
       continue;
     }
     const itemMatch = line.match(/^- (.+)$/);

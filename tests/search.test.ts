@@ -21,11 +21,15 @@ describe('recipe search and tags', () => {
     expect(filterRecipes(recipes, '', ['dessert']).map((recipe) => recipe.id)).toEqual([
       'apple-crumble-with-julia-collin-davison',
     ]);
+    expect(filterRecipes(recipes, '', ['oats']).map((recipe) => recipe.id)).toEqual([
+      'apple-crumble-with-julia-collin-davison',
+    ]);
     expect(filterRecipes(recipes, 'bread', ['banana']).map((recipe) => recipe.id)).toEqual(['banana-bread']);
   });
 
   it('collects unique tags', () => {
     expect(collectTags(recipes)).toContain('baking');
     expect(collectTags(recipes)).toContain('focaccia');
+    expect(collectTags(recipes)).toContain('oats');
   });
 });
