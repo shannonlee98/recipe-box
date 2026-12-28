@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ClockIcon, HeartIcon, SearchIcon, TagIcon } from './components/CafeIcons';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ClockIcon, HeartIcon, LockIcon, SearchIcon, TagIcon } from './components/CafeIcons';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { OwnerSignIn } from './components/OwnerSignIn';
 import { RecipeDetail } from './components/RecipeDetail';
@@ -47,18 +47,40 @@ export default function App() {
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [filterOpen, setFilterOpen] = useState(false);
   const [route, setRoute] = useState<Route>(parseRoute);
   const [ownerToken, setOwnerToken] = useState<string | null>(null);
   const [signInOpen, setSignInOpen] = useState(false);
   const [saveError, setSaveError] = useState('');
   const [busy, setBusy] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<Recipe | null>(null);
+  const filterRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onHash = () => setRoute(parseRoute());
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
+
+  useEffect(() => {
+    if (route.name !== 'home') setFilterOpen(false);
+  }, [route.name]);
+
+  useEffect(() => {
+    if (!filterOpen) return;
+    function onPointer(event: MouseEvent) {
+      if (!filterRef.current?.contains(event.target as Node)) setFilterOpen(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') setFilterOpen(false);
+    }
+    window.addEventListener('mousedown', onPointer);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('mousedown', onPointer);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [filterOpen]);
 
   useEffect(() => {
     let cancelled = false;
@@ -146,16 +168,13 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <header className="cafe-header">
-        <div className="brand-row">
-          <a className="brand" href="#/" onClick={() => go('/')}>
-            <img className="brand-mascot" src={assetUrl('art/bunnies.png')} alt="" />
-            <span className="brand-copy">
-              <strong>Bunny Bistro</strong>
-              <small>Shannon's cozy recipe café</small>
-            </span>
-          </a>
-          {route.name === 'home' ? (
+      <header className={route.name === 'home' ? 'cafe-header' : 'cafe-header cafe-header-compact'}>
+        <a className="brand" href="#/" onClick={() => go('/')}>
+          <img className="brand-mascot" src={assetUrl('art/bunnies.png')} alt="" />
+          <strong>Bunny Bistro</strong>
+        </a>
+        {route.name === 'home' ? (
+          <div className="header-tools">
             <label className="search">
               <span className="sr-only">Search recipes</span>
               <SearchIcon className="search-icon" />
@@ -164,61 +183,66 @@ export default function App() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search recipes..."
               />
-              <HeartIcon className="search-heart" />
             </label>
-          ) : null}
-          <div className="topbar-actions">
-            {owner ? (
-              <>
-                <span className="owner-pill">Owner mode</span>
-                <button type="button" className="button" onClick={() => go('/new')}>
-                  Add recipe
-                </button>
-                <button
-                  type="button"
-                  className="button ghost"
-                  onClick={() => {
-                    clearToken();
-                    setOwnerToken(null);
-                  }}
-                >
-                  Sign out
-                </button>
-              </>
-            ) : (
-              <button type="button" className="button ghost" onClick={() => setSignInOpen(true)}>
-                Owner Sign-In
-              </button>
-            )}
-          </div>
-        </div>
-
-        {route.name === 'home' ? (
-          <>
-            <div className="tag-filters" aria-label="Filter by tag">
+            <div className="filter-wrap" ref={filterRef}>
               <button
                 type="button"
-                className={selectedTags.length === 0 ? 'tag-pill active' : 'tag-pill'}
-                onClick={() => setSelectedTags([])}
+                className={selectedTags.length ? 'filter-button active' : 'filter-button'}
+                aria-expanded={filterOpen}
+                aria-controls="recipe-filter-drawer"
+                aria-label={selectedTags.length ? `Filter, ${selectedTags.length} selected` : 'Filter'}
+                onClick={() => setFilterOpen((open) => !open)}
               >
-                <TagIcon tag="all" className="tag-icon" />
-                All
+                Filter <span aria-hidden="true">▾</span>
+                {selectedTags.length ? <span className="filter-badge">{selectedTags.length}</span> : null}
               </button>
-              {tags.map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  className={selectedTags.includes(tag) ? 'tag-pill active' : 'tag-pill'}
-                  onClick={() => toggleTag(tag)}
-                >
-                  <TagIcon tag={tag} className="tag-icon" />
-                  {tag}
-                </button>
-              ))}
+              {filterOpen ? (
+                <div className="filter-popover" id="recipe-filter-drawer" role="dialog" aria-label="Filter recipes">
+                  <div className="filter-popover-head">
+                    <strong>Filter by tag</strong>
+                    <button type="button" className="text-button" onClick={() => setSelectedTags([])}>
+                      Clear
+                    </button>
+                  </div>
+                  <div className="tag-filters" aria-label="Filter by tag">
+                    <button
+                      type="button"
+                      className={selectedTags.length === 0 ? 'tag-pill active' : 'tag-pill'}
+                      onClick={() => setSelectedTags([])}
+                    >
+                      <TagIcon tag="all" className="tag-icon" />
+                      All
+                    </button>
+                    {tags.map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        className={selectedTags.includes(tag) ? 'tag-pill active' : 'tag-pill'}
+                        onClick={() => toggleTag(tag)}
+                      >
+                        <TagIcon tag={tag} className="tag-icon" />
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
             </div>
-          </>
+          </div>
         ) : null}
       </header>
+
+      {route.name === 'home' && selectedTags.length > 0 ? (
+        <div className="active-filters" aria-label="Active filters">
+          {selectedTags.map((tag) => (
+            <button key={tag} type="button" className="active-filter-chip" onClick={() => toggleTag(tag)}>
+              {tag}
+              <span aria-hidden="true">×</span>
+              <span className="sr-only">Remove {tag} filter</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <main>
         {status === 'loading' ? <p className="status">Warming up the oven…</p> : null}
@@ -296,6 +320,31 @@ export default function App() {
           <span className="footer-wave" />
         </div>
         <img className="footer-flowers" src={assetUrl('art/potted-flowers.png')} alt="" />
+        <div className="footer-owner">
+          {owner ? (
+            <>
+              <span className="owner-pill">Owner mode</span>
+              <button type="button" className="button" onClick={() => go('/new')}>
+                Add recipe
+              </button>
+              <button
+                type="button"
+                className="button ghost"
+                onClick={() => {
+                  clearToken();
+                  setOwnerToken(null);
+                }}
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <button type="button" className="owner-link" onClick={() => setSignInOpen(true)}>
+              <LockIcon className="lock-icon" />
+              Owner
+            </button>
+          )}
+        </div>
       </footer>
 
       {signInOpen ? (
