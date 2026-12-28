@@ -13,9 +13,34 @@ describe('imported recipes', () => {
   it('keeps all four recipes with verbatim cooking details', () => {
     const apple = load('apple-crumble-with-julia-collin-davison');
     expect(apple.title).toBe('Apple Crumble with Julia Collin Davison');
-    expect(apple.ingredientGroups.map((group) => group.name)).toEqual(['Filling', 'Topping']);
-    expect(apple.ingredientGroups[0].items).toContain('1.8 kg apples (diced)');
+    expect(apple.ingredientGroups.map((group) => group.name)).toEqual([
+      'Filling (for two 8x8 inch metal pans)',
+      'Topping',
+    ]);
+    expect(apple.ingredientGroups[0].items).toEqual([
+      '1.4 kg apples (approx 7-8, diced)',
+      '2 Tbsp lemon juice (30g)',
+      '2 Tbsp white sugar (25g)',
+      '1/2 tsp table salt',
+      '1 tsp cinnamon',
+    ]);
+    expect(apple.ingredientGroups[1].items).toEqual([
+      '3 cups flour (420g)',
+      '1 1/2 cups brown sugar (300g)',
+      '1 1/2 cups rolled or quick-cook oats (135g)',
+      '2 Tbsp vanilla extract (30g)',
+      '1 1/2 tsp table salt',
+      '2 Tbsp water (30g)',
+      '12 Tbsp melted butter (170g)',
+    ]);
+    expect(apple.steps[2]).toBe(
+      'Divide into two lightly greased 8x8 inch metal pans, cover with foil and put onto rimmed baking sheet(s).',
+    );
     expect(apple.steps[3]).toBe('Pre-heat oven to 200°C and bake for 30 min.');
+    expect(apple.steps[4]).toBe(
+      'Make the topping: mix the topping ingredients well, then spread over top of both pans and place back into oven for 30 min on top rack.',
+    );
+    expect(apple.tags).toEqual(['dessert', 'apple', 'crumble', 'baking', 'oats']);
     expect(apple.cookTime).toBe('60 min (30 min + 30 min)');
     expect(isPresent(apple.servings)).toBe(false);
     expect(isPresent(apple.notes)).toBe(false);
@@ -42,5 +67,8 @@ describe('imported recipes', () => {
     const history = markdown.split('## History')[1].trim();
     expect(apple.historyMarkdown).toBe(history);
     expect(renderHistoryMarkdown(apple.historyMarkdown)).toContain('Original pasted text');
+    expect(apple.historyMarkdown).toContain("### Edit (2026-12-23): Shannon's changes");
+    expect(apple.historyMarkdown).toContain("### Edit (2026-12-28): Shannon's two-pan version");
+    expect(apple.historyMarkdown).toContain('1.4 kg apples (approx 7-8, diced)');
   });
 });

@@ -29,13 +29,28 @@ test('browse, search, filter, and read a recipe on a phone viewport', async ({ p
 test('hides missing metadata and grouped ingredients on apple crumble', async ({ page }) => {
   await page.goto('./#/recipe/apple-crumble-with-julia-collin-davison');
   await expect(page.getByRole('heading', { name: 'Apple Crumble with Julia Collin Davison' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Filling' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Filling (for two 8x8 inch metal pans)' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Topping' })).toBeVisible();
-  await expect(page.getByText('1.8 kg apples (diced)', { exact: true })).toBeVisible();
-  await expect(page.getByText('Pre-heat oven to 200°C and bake for 30 min.', { exact: true })).toBeVisible();
+  await expect(page.getByText('1.4 kg apples (approx 7-8, diced)', { exact: true })).toBeVisible();
+  await expect(page.getByText('12 Tbsp melted butter (170g)', { exact: true })).toBeVisible();
+  await expect(page.getByText('1 1/2 cups rolled or quick-cook oats (135g)', { exact: true })).toBeVisible();
+  await expect(page.locator('.step-list').getByText('Pre-heat oven to 200°C and bake for 30 min.', { exact: true })).toBeVisible();
+  await expect(
+    page.locator('.step-list').getByText(
+      'Divide into two lightly greased 8x8 inch metal pans, cover with foil and put onto rimmed baking sheet(s).',
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(
+    page.locator('.step-list').getByText(
+      'Make the topping: mix the topping ingredients well, then spread over top of both pans and place back into oven for 30 min on top rack.',
+      { exact: true },
+    ),
+  ).toBeVisible();
   await expect(page.getByText('Servings', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Prep', { exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Notes' })).toHaveCount(0);
+  await expect(page.getByText('oats', { exact: true })).toBeVisible();
 });
 
 test('owner sign-in modal is available and visitors cannot edit', async ({ page }) => {
