@@ -1,6 +1,6 @@
-# Shannon's Recipe Box
+# Bunny Bistro
 
-A free, installable recipe PWA for Shannon's saved recipes. Anyone with the link can browse, search, and read. Only Shannon can add, edit, or delete recipes.
+A free, installable recipe PWA for Shannon's saved recipes, dressed as a cozy café. Anyone with the link can browse, search, and read. Only Shannon can add, edit, or delete recipes.
 
 Live site: [https://shannonlee98.github.io/recipe-box/](https://shannonlee98.github.io/recipe-box/)
 
@@ -25,7 +25,7 @@ Editing is locked unless Shannon signs in with a GitHub personal access token. T
 4. Under **Repository access**, choose **Only select repositories** and pick `shannonlee98/recipe-box`.
 5. Under **Permissions → Repository permissions**, set **Contents** to **Read and write**. Leave other permissions at **No access**.
 6. Generate the token and copy it.
-7. Open the Recipe Box, tap **Owner Sign-In**, paste the token, and sign in.
+7. Open Bunny Bistro, tap **Owner Sign-In**, paste the token, and sign in.
 
 The app checks that the token belongs to `shannonlee98` and can write to this repository. After that, Shannon can add, edit, or delete recipes. Each save commits to `main` through the GitHub Contents API, records the previous version in the recipe history, and updates the screen immediately while Pages redeploys.
 
@@ -36,7 +36,7 @@ To sign out, use **Sign out** in the header. That removes the token from the bro
 1. Open [https://shannonlee98.github.io/recipe-box/](https://shannonlee98.github.io/recipe-box/) in **Safari**.
 2. Tap the **Share** button.
 3. Tap **Add to Home Screen**.
-4. Confirm the name **Recipe Box** and tap **Add**.
+4. Confirm the name **Bunny Bistro** and tap **Add**.
 
 ## Install on Android
 

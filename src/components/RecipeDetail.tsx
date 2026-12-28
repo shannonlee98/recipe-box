@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import type { Recipe, RecipeLink } from '../types';
+import { recipeArtSrc, recipeBlurb } from '../lib/art';
 import { isPresent } from '../lib/fields';
 import { renderHistoryMarkdown } from '../lib/markdown';
+import { ClockIcon, HeartIcon } from './CafeIcons';
 
 type Props = {
   recipe: Recipe;
@@ -45,7 +47,14 @@ export function RecipeDetail({ recipe, owner, onBack, onEdit, onDelete }: Props)
         ← All recipes
       </button>
       <header className="detail-header">
-        <h1>{recipe.title}</h1>
+        <div className="detail-title-block">
+          <h1>{recipe.title}</h1>
+          <p className="recipe-blurb">
+            <HeartIcon className="blurb-heart" />
+            <span>{recipeBlurb(recipe.id, recipe.notes, recipe.tags)}</span>
+          </p>
+        </div>
+        <img className="detail-art" src={recipeArtSrc(recipe.id)} alt="" />
         {owner ? (
           <div className="owner-actions">
             <button type="button" className="button" onClick={onEdit}>
@@ -61,7 +70,12 @@ export function RecipeDetail({ recipe, owner, onBack, onEdit, onDelete }: Props)
         <dl className="meta-grid">
           {meta.map((item) => (
             <div key={item.label}>
-              <dt>{item.label}</dt>
+              <dt>
+                {item.label === 'Prep' || item.label === 'Cook' || item.label === 'Cool' || item.label === 'Total' ? (
+                  <ClockIcon className="clock-icon" />
+                ) : null}
+                {item.label}
+              </dt>
               <dd>{item.value}</dd>
             </div>
           ))}

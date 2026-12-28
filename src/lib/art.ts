@@ -1,0 +1,31 @@
+const RECIPE_ART: Record<string, string> = {
+  'apple-crumble-with-julia-collin-davison': 'art/apple-crumble.png',
+  'banana-bread': 'art/banana-bread.png',
+  'no-knead-focaccia': 'art/no-knead-focaccia.png',
+  'earthquake-cheese-bread': 'art/earthquake-cheese-bread.png',
+};
+
+const RECIPE_BLURBS: Record<string, string> = {
+  'apple-crumble-with-julia-collin-davison': 'Warm apples with a buttery, crumbly topping.',
+  'banana-bread': 'Moist, tender, and perfect with chocolate chips.',
+  'no-knead-focaccia': 'Easy, airy, and topped with cherry tomatoes and basil.',
+  'earthquake-cheese-bread': 'Crispy on the outside, cheesy and soft inside.',
+};
+
+export function assetUrl(path: string): string {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+}
+
+export function recipeArtSrc(recipeId: string): string {
+  return assetUrl(RECIPE_ART[recipeId] ?? 'art/fallback-recipe.svg');
+}
+
+export function recipeBlurb(recipeId: string, notes: string, tags: string[]): string {
+  if (RECIPE_BLURBS[recipeId]) return RECIPE_BLURBS[recipeId];
+  const note = notes.trim();
+  if (note) {
+    const sentence = note.split(/(?<=\.)\s/)[0] ?? note;
+    return sentence.length > 110 ? `${sentence.slice(0, 107).trim()}…` : sentence;
+  }
+  return tags.slice(0, 3).join(' · ') || 'A cozy recipe worth keeping.';
+}

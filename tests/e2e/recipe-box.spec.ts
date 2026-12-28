@@ -2,17 +2,17 @@ import { expect, test } from '@playwright/test';
 
 test('browse, search, filter, and read a recipe on a phone viewport', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByText("Shannon's Recipe Box")).toBeVisible();
+  await expect(page.getByText('Bunny Bistro')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Apple Crumble with Julia Collin Davison' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Banana Bread' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Earthquake Cheese Bread' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toBeVisible();
 
-  await page.getByPlaceholder('Search title, ingredient, or tag').fill('Ghirardelli');
+  await page.getByPlaceholder('Search recipes...').fill('Ghirardelli');
   await expect(page.getByRole('heading', { name: 'Banana Bread' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toHaveCount(0);
 
-  await page.getByPlaceholder('Search title, ingredient, or tag').fill('');
+  await page.getByPlaceholder('Search recipes...').fill('');
   await page.getByRole('button', { name: 'focaccia', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Banana Bread' })).toHaveCount(0);
