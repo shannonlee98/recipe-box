@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test';
+
+test('browse, search, filter, and read a recipe on a phone viewport', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByText("Shannon's Recipe Box")).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Apple Crumble with Julia Collin Davison' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Banana Bread' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Earthquake Cheese Bread' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toBeVisible();
+
+  await page.getByPlaceholder('Search title, ingredient, or tag').fill('Ghirardelli');
+  await expect(page.getByRole('heading', { name: 'Banana Bread' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toHaveCount(0);
+
+  await page.getByPlaceholder('Search title, ingredient, or tag').fill('');
+  await page.getByRole('button', { name: 'focaccia', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Banana Bread' })).toHaveCount(0);
+
+  await page.getByRole('link', { name: /No-Knead Focaccia/ }).click();
+  await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toBeVisible();
+  await expect(page.getByText('300g cherry tomatoes, cut in half')).toBeVisible();
+  await expect(page.getByText('Servings')).toBeVisible();
+  await expect(page.getByText('Added 300g halved cherry tomatoes and basil')).toBeVisible();
+  await page.getByText('History').click();
+  await expect(page.getByText('Original version (as from the source, saved 2026-12-10)')).toBeVisible();
+});
+
+test('hides missing metadata and grouped ingredients on apple crumble', async ({ page }) => {
+  await page.goto('./#/recipe/apple-crumble-with-julia-collin-davison');
+  await expect(page.getByRole('heading', { name: 'Apple Crumble with Julia Collin Davison' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Filling' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Topping' })).toBeVisible();
+  await expect(page.getByText('1.8 kg apples (diced)', { exact: true })).toBeVisible();
+  await expect(page.getByText('Pre-heat oven to 200°C and bake for 30 min.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Servings', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Prep', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Notes' })).toHaveCount(0);
+});
+
+test('owner sign-in modal is available and visitors cannot edit', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Owner Sign-In' }).click();
+  await expect(page.getByRole('heading', { name: 'Owner Sign-In' })).toBeVisible();
+  await expect(page.getByText('Contents: Read and write')).toBeVisible();
+  await expect(page.getByLabel('GitHub personal access token')).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+
+  await page.goto('./#/recipe/banana-bread');
+  await expect(page.getByRole('button', { name: 'Edit' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Delete' })).toHaveCount(0);
+});

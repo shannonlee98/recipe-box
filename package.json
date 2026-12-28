@@ -1,0 +1,42 @@
+{
+  "name": "recipe-box",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shannon's personal Recipe Box PWA",
+  "type": "module",
+  "scripts": {
+    "import-recipes": "node scripts/import-markdown.mjs",
+    "copy-recipes": "node scripts/copy-recipes.mjs",
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "predev": "npm run copy-recipes",
+    "dev": "vite",
+    "prebuild": "npm run copy-recipes",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lint": "tsc -b --pretty false"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shannonlee98/recipe-box.git"
+  },
+  "homepage": "https://shannonlee98.github.io/recipe-box/",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

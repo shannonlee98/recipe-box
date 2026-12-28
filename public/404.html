@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Shannon's Recipe Box</title>
+    <script>
+      const path = window.location.pathname.replace(/\/$/, '');
+      const base = '/recipe-box';
+      if (path.startsWith(base)) {
+        window.location.replace(base + '/' + window.location.search + window.location.hash);
+      } else {
+        window.location.replace(base + '/');
+      }
+    </script>
+  </head>
+  <body>
+    <p>Opening Shannon's Recipe Box…</p>
+  </body>
+</html>
