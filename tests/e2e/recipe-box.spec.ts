@@ -34,11 +34,18 @@ test('hides missing metadata and grouped ingredients on apple crumble', async ({
   await expect(page.getByText('1.4 kg apples (approx 7-8, diced)', { exact: true })).toBeVisible();
   await expect(page.getByText('12 Tbsp melted butter (170g)', { exact: true })).toBeVisible();
   await expect(page.getByText('1 1/2 cups rolled or quick-cook oats (135g)', { exact: true })).toBeVisible();
-  await expect(page.getByText('Pre-heat oven to 200°C and bake for 30 min.', { exact: true })).toBeVisible();
+  await expect(page.locator('.step-list').getByText('Pre-heat oven to 200°C and bake for 30 min.', { exact: true })).toBeVisible();
   await expect(
-    page.getByText('Divide into two lightly greased 8x8 inch metal pans, cover with foil and put onto rimmed baking sheet(s).', {
-      exact: true,
-    }),
+    page.locator('.step-list').getByText(
+      'Divide into two lightly greased 8x8 inch metal pans, cover with foil and put onto rimmed baking sheet(s).',
+      { exact: true },
+    ),
+  ).toBeVisible();
+  await expect(
+    page.locator('.step-list').getByText(
+      'Make the topping: mix the topping ingredients well, then spread over top of both pans and place back into oven for 30 min on top rack.',
+      { exact: true },
+    ),
   ).toBeVisible();
   await expect(page.getByText('Servings', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Prep', { exact: true })).toHaveCount(0);
