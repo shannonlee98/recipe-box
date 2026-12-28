@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ClockIcon, HeartIcon, SearchIcon, TagIcon } from './components/CafeIcons';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { OwnerSignIn } from './components/OwnerSignIn';
 import { RecipeDetail } from './components/RecipeDetail';
 import { RecipeEditor } from './components/RecipeEditor';
+import { assetUrl, recipeArtSrc, recipeBlurb } from './lib/art';
 import { isPresent } from './lib/fields';
 import { deleteRecipeFromGitHub, saveRecipeToGitHub, verifyOwnerToken } from './lib/github';
 import { appendEditHistory, createHistory } from './lib/history';
@@ -29,6 +31,14 @@ function parseRoute(): Route {
 
 function go(path: string) {
   window.location.hash = path;
+}
+
+function timeBadges(recipe: Recipe) {
+  const badges: { label: string; value: string }[] = [];
+  if (isPresent(recipe.prepTime)) badges.push({ label: 'Prep', value: recipe.prepTime });
+  if (isPresent(recipe.cookTime)) badges.push({ label: 'Cook', value: recipe.cookTime });
+  if (badges.length === 0 && isPresent(recipe.totalTime)) badges.push({ label: 'Total', value: recipe.totalTime });
+  return badges;
 }
 
 export default function App() {
@@ -81,7 +91,11 @@ export default function App() {
     };
   }, []);
 
-  const tags = useMemo(() => collectTags(recipes), [recipes]);
+  const tags = useMemo(() => {
+    const featured = ['bread', 'baking', 'dessert', 'oats'];
+    const all = collectTags(recipes);
+    return [...featured.filter((tag) => all.includes(tag)), ...all.filter((tag) => !featured.includes(tag))];
+  }, [recipes]);
   const visible = useMemo(() => filterRecipes(recipes, query, selectedTags), [recipes, query, selectedTags]);
   const current = route.name === 'recipe' || route.name === 'edit' ? recipes.find((recipe) => recipe.id === route.id) : undefined;
   const owner = Boolean(ownerToken);
@@ -132,61 +146,64 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#/" onClick={() => go('/')}>
-          <span className="brand-mark" aria-hidden="true">
-            ⌂
-          </span>
-          <span>
-            <strong>Shannon's Recipe Box</strong>
-            <small>Home cooking, saved properly</small>
-          </span>
-        </a>
-        <div className="topbar-actions">
-          {owner ? (
-            <>
-              <span className="owner-pill">Owner mode</span>
-              <button type="button" className="button" onClick={() => go('/new')}>
-                Add recipe
-              </button>
-              <button
-                type="button"
-                className="button ghost"
-                onClick={() => {
-                  clearToken();
-                  setOwnerToken(null);
-                }}
-              >
-                Sign out
-              </button>
-            </>
-          ) : (
-            <button type="button" className="button ghost" onClick={() => setSignInOpen(true)}>
-              Owner Sign-In
-            </button>
-          )}
-        </div>
-      </header>
-
-      <main>
-        {status === 'loading' ? <p className="status">Loading recipes…</p> : null}
-        {status === 'error' ? <p className="status error">{error}</p> : null}
-
-        {status === 'ready' && route.name === 'home' ? (
-          <section>
-            <div className="hero">
-              <h1>Recipes worth keeping</h1>
-              <p>Search by title, ingredient, or tag. Open a card and cook from your phone.</p>
-            </div>
+      <header className="cafe-header">
+        <div className="brand-row">
+          <a className="brand" href="#/" onClick={() => go('/')}>
+            <img className="brand-mascot" src={assetUrl('art/bunnies.png')} alt="" />
+            <span className="brand-copy">
+              <strong>Bunny Bistro</strong>
+              <small>Shannon's cozy recipe café</small>
+            </span>
+          </a>
+          {route.name === 'home' ? (
             <label className="search">
               <span className="sr-only">Search recipes</span>
+              <SearchIcon className="search-icon" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search title, ingredient, or tag"
+                placeholder="Search recipes..."
               />
+              <HeartIcon className="search-heart" />
             </label>
+          ) : null}
+          <div className="topbar-actions">
+            {owner ? (
+              <>
+                <span className="owner-pill">Owner mode</span>
+                <button type="button" className="button" onClick={() => go('/new')}>
+                  Add recipe
+                </button>
+                <button
+                  type="button"
+                  className="button ghost"
+                  onClick={() => {
+                    clearToken();
+                    setOwnerToken(null);
+                  }}
+                >
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <button type="button" className="button ghost" onClick={() => setSignInOpen(true)}>
+                Owner Sign-In
+              </button>
+            )}
+          </div>
+        </div>
+
+        {route.name === 'home' ? (
+          <>
             <div className="tag-filters" aria-label="Filter by tag">
+              <button
+                type="button"
+                className={selectedTags.length === 0 ? 'tag-pill active' : 'tag-pill'}
+                onClick={() => setSelectedTags([])}
+              >
+                <TagIcon tag="all" className="tag-icon" />
+                All
+              </button>
               {tags.map((tag) => (
                 <button
                   key={tag}
@@ -194,34 +211,42 @@ export default function App() {
                   className={selectedTags.includes(tag) ? 'tag-pill active' : 'tag-pill'}
                   onClick={() => toggleTag(tag)}
                 >
+                  <TagIcon tag={tag} className="tag-icon" />
                   {tag}
                 </button>
               ))}
             </div>
+          </>
+        ) : null}
+      </header>
+
+      <main>
+        {status === 'loading' ? <p className="status">Warming up the oven…</p> : null}
+        {status === 'error' ? <p className="status error">{error}</p> : null}
+
+        {status === 'ready' && route.name === 'home' ? (
+          <section>
             {visible.length === 0 ? <p className="status">No recipes match that search.</p> : null}
             <ul className="recipe-grid">
               {visible.map((recipe) => (
                 <li key={recipe.id}>
                   <a className="recipe-card" href={`#/recipe/${recipe.id}`}>
-                    <h2>{recipe.title}</h2>
-                    <p>
-                      {[
-                        isPresent(recipe.totalTime) ? recipe.totalTime : null,
-                        isPresent(recipe.cookTime) && !isPresent(recipe.totalTime) ? `Cook ${recipe.cookTime}` : null,
-                        isPresent(recipe.servings)
-                          ? /^\d+$/.test(recipe.servings)
-                            ? `Serves ${recipe.servings}`
-                            : recipe.servings
-                          : null,
-                      ]
-                        .filter(Boolean)
-                        .join(' · ') || recipe.tags.slice(0, 3).join(' · ')}
-                    </p>
-                    <ul className="tag-row">
-                      {recipe.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
+                    <div className="recipe-card-copy">
+                      <h2>{recipe.title}</h2>
+                      <p className="recipe-blurb">
+                        <HeartIcon className="blurb-heart" />
+                        <span>{recipeBlurb(recipe.id, recipe.notes, recipe.tags)}</span>
+                      </p>
+                      <div className="time-badges">
+                        {timeBadges(recipe).map((badge) => (
+                          <span className="time-badge" key={badge.label}>
+                            <ClockIcon className="clock-icon" />
+                            {badge.label} {badge.value}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <img className="recipe-art" src={recipeArtSrc(recipe.id)} alt="" />
                   </a>
                 </li>
               ))}
@@ -262,6 +287,16 @@ export default function App() {
           )
         ) : null}
       </main>
+
+      <footer className="cafe-footer">
+        <img className="footer-cup" src={assetUrl('art/latte-cup.png')} alt="" />
+        <div className="footer-divider" aria-hidden="true">
+          <span className="footer-wave" />
+          <HeartIcon className="footer-heart" />
+          <span className="footer-wave" />
+        </div>
+        <img className="footer-flowers" src={assetUrl('art/potted-flowers.png')} alt="" />
+      </footer>
 
       {signInOpen ? (
         <OwnerSignIn

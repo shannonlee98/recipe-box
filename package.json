@@ -2,7 +2,7 @@
   "name": "recipe-box",
   "version": "1.0.0",
   "private": true,
-  "description": "Shannon's personal Recipe Box PWA",
+  "description": "Bunny Bistro, Shannon's cozy recipe PWA",
   "type": "module",
   "scripts": {
     "import-recipes": "node scripts/import-markdown.mjs",

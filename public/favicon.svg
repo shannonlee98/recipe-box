@@ -1,17 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14.08" fill="#c45c26"/>
-  <rect x="5.12" y="5.12" width="53.76" height="53.76" rx="9.6768" fill="#f6f0e6"/>
-  <ellipse cx="32" cy="43.8272" rx="15.052800000000001" ry="4.3008" fill="#e7d3bf"/>
-  <path d="M 18.022399999999998 35.2256
-           C 18.022399999999998 22.3232, 45.9776 22.3232, 45.9776 35.2256
-           L 43.8272 44.9024
-           C 43.8272 49.203199999999995, 20.172800000000002 49.203199999999995, 20.172800000000002 44.9024
-           Z" fill="#c45c26"/>
-  <rect x="15.872" y="33.075199999999995" width="32.256" height="3.7632000000000003" rx="1.6127999999999998" fill="#8c3d16"/>
-  <path d="M 36.3008 19.097599999999996
-           C 41.6768 11.571200000000001, 50.278400000000005 15.871999999999996, 47.052800000000005 24.473599999999998"
-        fill="none" stroke="#5c7a5a" stroke-width="2.4192" stroke-linecap="round"/>
-  <circle cx="27.6992" cy="18.022399999999998" r="1.8816000000000002" fill="#5c7a5a"/>
-  <circle cx="33.0752" cy="15.871999999999996" r="1.50528" fill="#7d9a78"/>
+  <rect width="64" height="64" rx="14" fill="#FAF3EA"/>
+  <image href="art/bunnies.png" x="4" y="6" width="56" height="52" preserveAspectRatio="xMidYMid meet"/>
 </svg>

@@ -1,13 +1,13 @@
 {
-  "name": "Shannon's Recipe Box",
-  "short_name": "Recipe Box",
-  "description": "Shannon's personal recipe collection for browsing and cooking.",
+  "name": "Bunny Bistro",
+  "short_name": "Bunny Bistro",
+  "description": "Shannon's cozy recipe café for browsing and cooking.",
   "start_url": "/recipe-box/",
   "scope": "/recipe-box/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f6f0e6",
-  "theme_color": "#c45c26",
+  "background_color": "#FAF3EA",
+  "theme_color": "#5A3E36",
   "lang": "en",
   "icons": [
     {
