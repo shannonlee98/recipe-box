@@ -31,6 +31,15 @@ export function ClockIcon({ className }: IconProps) {
   );
 }
 
+export function LockIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8.2 11V8.4a3.8 3.8 0 0 1 7.6 0V11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function TagIcon({ tag, className }: IconProps & { tag: string }) {
   const key = tag.toLowerCase();
   if (key === 'all') return <HeartIcon className={className} />;

@@ -25,11 +25,11 @@ Editing is locked unless Shannon signs in with a GitHub personal access token. T
 4. Under **Repository access**, choose **Only select repositories** and pick `shannonlee98/recipe-box`.
 5. Under **Permissions → Repository permissions**, set **Contents** to **Read and write**. Leave other permissions at **No access**.
 6. Generate the token and copy it.
-7. Open Bunny Bistro, tap **Owner Sign-In**, paste the token, and sign in.
+7. Open Bunny Bistro, tap **Owner** in the footer, paste the token, and sign in.
 
 The app checks that the token belongs to `shannonlee98` and can write to this repository. After that, Shannon can add, edit, or delete recipes. Each save commits to `main` through the GitHub Contents API, records the previous version in the recipe history, and updates the screen immediately while Pages redeploys.
 
-To sign out, use **Sign out** in the header. That removes the token from the browser.
+To sign out, use **Sign out** in the footer. That removes the token from the browser.
 
 ## Install on iPhone or iPad
 

@@ -13,9 +13,15 @@ test('browse, search, filter, and read a recipe on a phone viewport', async ({ p
   await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toHaveCount(0);
 
   await page.getByPlaceholder('Search recipes...').fill('');
+  await expect(page.getByRole('button', { name: 'focaccia', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Filter' }).click();
   await page.getByRole('button', { name: 'focaccia', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Filter, 1 selected' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Banana Bread' })).toHaveCount(0);
+  await expect(page.getByText('Prep 10 min')).toHaveCount(0);
+  await expect(page.getByText('Cook 30 min')).toBeVisible();
+  await page.keyboard.press('Escape');
 
   await page.getByRole('link', { name: /No-Knead Focaccia/ }).click();
   await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toBeVisible();
@@ -55,7 +61,7 @@ test('hides missing metadata and grouped ingredients on apple crumble', async ({
 
 test('owner sign-in modal is available and visitors cannot edit', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'Owner Sign-In' }).click();
+  await page.getByRole('button', { name: 'Owner' }).click();
   await expect(page.getByRole('heading', { name: 'Owner Sign-In' })).toBeVisible();
   await expect(page.getByText('Contents: Read and write')).toBeVisible();
   await expect(page.getByLabel('GitHub personal access token')).toBeVisible();
