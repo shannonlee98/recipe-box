@@ -10,7 +10,38 @@ function load(id: string): Recipe {
 }
 
 describe('imported recipes', () => {
-  it('keeps all five recipes with verbatim cooking details', () => {
+  it('keeps all six recipes with verbatim cooking details', () => {
+    const chicken = load('creamy-mushroom-chicken');
+    expect(chicken.title).toBe('Creamy Mushroom Chicken');
+    expect(chicken.dateSaved).toBe('2026-12-29');
+    expect(chicken.tags).toEqual(['chicken', 'mushroom', 'skillet', 'one pan', 'creamy', 'parmesan', 'dinner', 'main']);
+    expect(chicken.ingredientGroups[0].items).toEqual([
+      '6 chicken thighs',
+      '250g cremini or white mushrooms',
+      '1 shallot, finely chopped',
+      '2 garlic cloves, minced',
+      '1 cup (240 ml) heavy cream',
+      '¼ cup (30g) grated parmesan or mozzarella',
+      'Salt, black pepper',
+      'Fresh parsley',
+      'Olive oil and a little butter, for the skillet',
+      'Butter, for the mushrooms',
+    ]);
+    expect(chicken.steps).toHaveLength(11);
+    expect(chicken.steps[10]).toBe('Sprinkle fresh parsley on top.');
+    expect(chicken.source).toEqual({
+      url: 'https://youtu.be/MFxQdNCQnA8',
+      label: 'I Seriously Make This Mushroom Chicken 3 Times a Week! One Skillet Dinner',
+      detail: 'YouTube, Million Rezepte',
+    });
+    expect(chicken.video).toBeNull();
+    expect(chicken.historyMarkdown).toBe('');
+    expect(chicken.notes).toBe('');
+    expect(isPresent(chicken.servings)).toBe(false);
+    expect(isPresent(chicken.prepTime)).toBe(false);
+    expect(isPresent(chicken.cookTime)).toBe(false);
+    expect(isPresent(chicken.totalTime)).toBe(false);
+
     const salmon = load('baked-whole-salmon');
     expect(salmon.title).toBe('Baked Whole Salmon');
     expect(salmon.dateSaved).toBe('2026-12-29');
