@@ -127,6 +127,16 @@ const ids = [];
 for (const file of files) {
   const markdown = await readFile(path.join(markdownDir, file), 'utf8');
   const recipe = parseMarkdown(markdown, file);
+  try {
+    const existing = JSON.parse(await readFile(path.join(outDir, `${recipe.id}.json`), 'utf8'));
+    if (existing.photo) {
+      recipe.photo = existing.photo;
+      if (existing.photoWidth) recipe.photoWidth = existing.photoWidth;
+      if (existing.photoHeight) recipe.photoHeight = existing.photoHeight;
+    }
+  } catch {
+    // New recipes have no saved photo yet.
+  }
   ids.push(recipe.id);
   await writeFile(path.join(outDir, `${recipe.id}.json`), `${JSON.stringify(recipe, null, 2)}\n`);
 }

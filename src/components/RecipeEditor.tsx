@@ -96,6 +96,9 @@ export function RecipeEditor({ recipe, existingIds, busy, error, onCancel, onSav
         .filter(Boolean),
       notes: notes.trim(),
       historyMarkdown: recipe?.historyMarkdown ?? '',
+      ...(recipe?.photo
+        ? { photo: recipe.photo, photoWidth: recipe.photoWidth, photoHeight: recipe.photoHeight }
+        : {}),
     };
     onSave(next);
   }

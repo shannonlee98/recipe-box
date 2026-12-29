@@ -28,6 +28,10 @@ export function recipeArtSrc(recipeId: string): string {
   return assetUrl(RECIPE_ART[recipeId] ?? 'art/fallback-recipe.svg');
 }
 
+export function recipeDetailSrc(recipe: { id: string; photo?: string }): string {
+  return recipe.photo ? assetUrl(recipe.photo) : recipeArtSrc(recipe.id);
+}
+
 export function recipeBlurb(recipeId: string, notes: string, tags: string[]): string {
   if (RECIPE_BLURBS[recipeId]) return RECIPE_BLURBS[recipeId];
   const note = notes.trim();

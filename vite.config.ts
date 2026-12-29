@@ -8,10 +8,10 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.png', 'favicon.svg', 'apple-touch-icon.png', 'icons/*.png', 'art/*', 'fonts/*'],
+      includeAssets: ['favicon.png', 'favicon.svg', 'apple-touch-icon.png', 'icons/*.png', 'art/*', 'photos/*', 'fonts/*'],
       manifest: false,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,json,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,webmanifest,json,woff2}'],
         navigateFallback: '/recipe-box/index.html',
         runtimeCaching: [
           {

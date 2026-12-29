@@ -101,6 +101,21 @@ test('shows creamy mushroom chicken without missing fields or history', async ({
   await expect(page.getByRole('heading', { name: 'Notes' })).toHaveCount(0);
 });
 
+test('home cards keep illustrations and recipe details use a photo only when one exists', async ({ page }) => {
+  await page.goto('./');
+  const salmonCard = page.locator('.recipe-card', { hasText: 'Baked Whole Salmon' });
+  await expect(salmonCard.locator('img.recipe-art')).toHaveAttribute('src', /art\/baked-whole-salmon\.png$/);
+  await expect(salmonCard.locator('img.detail-photo')).toHaveCount(0);
+
+  await page.goto('./#/recipe/baked-whole-salmon');
+  await expect(page.locator('img.detail-photo')).toHaveAttribute('src', /photos\/baked-whole-salmon\.jpg$/);
+  await expect(page.locator('img.detail-art')).toHaveCount(0);
+
+  await page.goto('./#/recipe/banana-bread');
+  await expect(page.locator('img.detail-art')).toHaveAttribute('src', /art\/banana-bread\.png$/);
+  await expect(page.locator('img.detail-photo')).toHaveCount(0);
+});
+
 test('shows baked whole salmon without missing fields, a source link, or history', async ({ page }) => {
   await page.goto('./#/recipe/baked-whole-salmon');
   await expect(page.getByRole('heading', { name: 'Baked Whole Salmon' })).toBeVisible();
