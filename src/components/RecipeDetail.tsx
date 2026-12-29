@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Recipe, RecipeLink } from '../types';
-import { recipeArtSrc, recipeBlurb } from '../lib/art';
+import { recipeBlurb, recipeDetailSrc } from '../lib/art';
 import { isPresent } from '../lib/fields';
 import { renderHistoryMarkdown } from '../lib/markdown';
 import { ClockIcon, HeartIcon } from './CafeIcons';
@@ -54,7 +54,17 @@ export function RecipeDetail({ recipe, owner, onBack, onEdit, onDelete }: Props)
             <span>{recipeBlurb(recipe.id, recipe.notes, recipe.tags)}</span>
           </p>
         </div>
-        <img className="detail-art" src={recipeArtSrc(recipe.id)} alt="" />
+        {recipe.photo ? (
+          <img
+            className="detail-photo"
+            src={recipeDetailSrc(recipe)}
+            alt={recipe.title}
+            width={recipe.photoWidth}
+            height={recipe.photoHeight}
+          />
+        ) : (
+          <img className="detail-art" src={recipeDetailSrc(recipe)} alt="" />
+        )}
         {owner ? (
           <div className="owner-actions">
             <button type="button" className="button" onClick={onEdit}>

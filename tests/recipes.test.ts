@@ -134,6 +134,9 @@ describe('imported recipes', () => {
     });
     expect(salmon.video).toBeNull();
     expect(salmon.historyMarkdown).toBe('');
+    expect(salmon.photo).toBe('photos/baked-whole-salmon.jpg');
+    expect(salmon.photoWidth).toBe(800);
+    expect(salmon.photoHeight).toBe(532);
     expect(isPresent(salmon.servings)).toBe(false);
     expect(isPresent(salmon.prepTime)).toBe(false);
     expect(isPresent(salmon.totalTime)).toBe(false);

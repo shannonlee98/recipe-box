@@ -25,6 +25,9 @@ export type Recipe = {
   steps: string[];
   notes: string;
   historyMarkdown: string;
+  photo?: string;
+  photoWidth?: number;
+  photoHeight?: number;
 };
 
 export type RecipeIndex = {
