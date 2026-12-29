@@ -10,7 +10,37 @@ function load(id: string): Recipe {
 }
 
 describe('imported recipes', () => {
-  it('keeps all four recipes with verbatim cooking details', () => {
+  it('keeps all five recipes with verbatim cooking details', () => {
+    const salmon = load('baked-whole-salmon');
+    expect(salmon.title).toBe('Baked Whole Salmon');
+    expect(salmon.dateSaved).toBe('2026-12-29');
+    expect(salmon.tags).toEqual(['salmon', 'fish', 'seafood', 'baked', 'lemon', 'garlic butter', 'main']);
+    expect(salmon.cookTime).toBe('15 min (+/- depending on thickness of fillet)');
+    expect(salmon.ingredientGroups[0].items).toEqual([
+      '1 whole Norwegian salmon fillet, pin bones removed (from NTUC; ask them to remove all the pin bones)',
+      'Butter, a generous amount',
+      'Minced garlic',
+      'Fresh lemon, for juice',
+      'Salt and pepper',
+      'Herbs (optional)',
+      'Lemon, thinly sliced, to garnish',
+    ]);
+    expect(salmon.steps).toHaveLength(6);
+    expect(salmon.steps[5]).toBe(
+      'Bake in a preheated oven at 200°C for about 15 minutes, more or less depending on the thickness of the fillet.',
+    );
+    expect(salmon.notes).toBe('Got my whole Norwegian salmon fillet from NTUC and asked them to remove all the pin bones.');
+    expect(salmon.source).toEqual({
+      url: '',
+      label: "Shannon's own recipe (pasted by Shannon)",
+      detail: '',
+    });
+    expect(salmon.video).toBeNull();
+    expect(salmon.historyMarkdown).toBe('');
+    expect(isPresent(salmon.servings)).toBe(false);
+    expect(isPresent(salmon.prepTime)).toBe(false);
+    expect(isPresent(salmon.totalTime)).toBe(false);
+
     const apple = load('apple-crumble-with-julia-collin-davison');
     expect(apple.title).toBe('Apple Crumble with Julia Collin Davison');
     expect(apple.ingredientGroups.map((group) => group.name)).toEqual([

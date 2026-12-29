@@ -1,5 +1,6 @@
 const RECIPE_ART: Record<string, string> = {
   'apple-crumble-with-julia-collin-davison': 'art/apple-crumble.png',
+  'baked-whole-salmon': 'art/baked-whole-salmon.png',
   'banana-bread': 'art/banana-bread.png',
   'no-knead-focaccia': 'art/no-knead-focaccia.png',
   'earthquake-cheese-bread': 'art/earthquake-cheese-bread.png',
@@ -7,6 +8,7 @@ const RECIPE_ART: Record<string, string> = {
 
 const RECIPE_BLURBS: Record<string, string> = {
   'apple-crumble-with-julia-collin-davison': 'Warm apples with a buttery, crumbly topping.',
+  'baked-whole-salmon': 'Garlic butter, lemon, and a whole fillet straight from the oven.',
   'banana-bread': 'Moist, tender, and perfect with chocolate chips.',
   'no-knead-focaccia': 'Easy, airy, and topped with cherry tomatoes and basil.',
   'earthquake-cheese-bread': 'Crispy on the outside, cheesy and soft inside.',
