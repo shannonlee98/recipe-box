@@ -4,6 +4,7 @@ test('browse, search, filter, and read a recipe on a phone viewport', async ({ p
   await page.goto('./');
   await expect(page.getByText('Bunny Bistro')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Baked Whole Salmon' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Creamy Mushroom Chicken' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Apple Crumble with Julia Collin Davison' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Banana Bread' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Earthquake Cheese Bread' })).toBeVisible();
@@ -31,6 +32,28 @@ test('browse, search, filter, and read a recipe on a phone viewport', async ({ p
   await expect(page.getByText('Added 300g halved cherry tomatoes and basil')).toBeVisible();
   await page.getByText('History').click();
   await expect(page.getByText('Original version (as from the source, saved 2026-12-10)')).toBeVisible();
+});
+
+test('shows creamy mushroom chicken without missing fields or history', async ({ page }) => {
+  await page.goto('./#/recipe/creamy-mushroom-chicken');
+  await expect(page.getByRole('heading', { name: 'Creamy Mushroom Chicken' })).toBeVisible();
+  await expect(
+    page.getByText('Golden chicken thighs in a creamy garlic mushroom and parmesan sauce, all in one skillet.'),
+  ).toBeVisible();
+  await expect(page.getByText('6 chicken thighs', { exact: true })).toBeVisible();
+  await expect(page.getByText('Sprinkle fresh parsley on top.')).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'I Seriously Make This Mushroom Chicken 3 Times a Week! One Skillet Dinner' }),
+  ).toHaveAttribute('href', 'https://youtu.be/MFxQdNCQnA8');
+  await expect(page.getByText('YouTube, Million Rezepte')).toBeVisible();
+  await expect(page.getByText('Servings', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Prep', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Cook', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Total', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Video', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('History')).toHaveCount(0);
+  await expect(page.getByText('not given')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Notes' })).toHaveCount(0);
 });
 
 test('shows baked whole salmon without missing fields, a source link, or history', async ({ page }) => {
