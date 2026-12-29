@@ -6,6 +6,7 @@ const RECIPE_ART: Record<string, string> = {
   'banana-bread': 'art/banana-bread.png',
   'no-knead-focaccia': 'art/no-knead-focaccia.png',
   'earthquake-cheese-bread': 'art/earthquake-cheese-bread.png',
+  'japanese-pasta-salad': 'art/japanese-pasta-salad.png',
 };
 
 const RECIPE_BLURBS: Record<string, string> = {
@@ -16,6 +17,7 @@ const RECIPE_BLURBS: Record<string, string> = {
   'banana-bread': 'Moist, tender, and perfect with chocolate chips.',
   'no-knead-focaccia': 'Easy, airy, and topped with cherry tomatoes and basil.',
   'earthquake-cheese-bread': 'Crispy on the outside, cheesy and soft inside.',
+  'japanese-pasta-salad': 'Fusilli salad with cucumber, ham, egg, and Kewpie mayonnaise.',
 };
 
 export function assetUrl(path: string): string {

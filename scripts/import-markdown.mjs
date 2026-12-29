@@ -109,7 +109,7 @@ function parseMarkdown(markdown, filename) {
     servings: field('Servings'),
     prepTime: field('Prep time'),
     cookTime: field('Cook time'),
-    coolTime: field('Cool time'),
+    coolTime: field('Cool time') || field('Chill time'),
     totalTime: field('Total time'),
     source,
     video,

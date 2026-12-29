@@ -10,7 +10,45 @@ function load(id: string): Recipe {
 }
 
 describe('imported recipes', () => {
-  it('keeps all seven recipes with verbatim cooking details', () => {
+  it('keeps all eight recipes with verbatim cooking details', () => {
+    const salad = load('japanese-pasta-salad');
+    expect(salad.title).toBe('Japanese Pasta Salad');
+    expect(salad.dateSaved).toBe('2026-12-29');
+    expect(salad.servings).toBe('4 (as side dish)');
+    expect(salad.prepTime).toBe('15 min');
+    expect(salad.cookTime).toBe('15 min');
+    expect(salad.coolTime).toBe('1 hr');
+    expect(salad.totalTime).toBe('30 min');
+    expect(salad.tags).toEqual([
+      'salad',
+      'fusilli',
+      'pasta',
+      'japanese',
+      'side dish',
+      'cucumber',
+      'ham',
+      'edamame',
+      'corn',
+      'kewpie mayonnaise',
+    ]);
+    expect(salad.ingredientGroups.map((group) => group.name)).toEqual([
+      'For the Pasta',
+      'For the Salad',
+      'For the Dressing',
+    ]);
+    expect(salad.ingredientGroups[0].items[0]).toBe('113g uncooked fusilli');
+    expect(salad.ingredientGroups[1].items).toContain('100g frozen salted edamame');
+    expect(salad.steps).toHaveLength(20);
+    expect(salad.steps[8]).toBe('Reheat 100g frozen salted edamame and 50g frozen corn in hot water, then drain.');
+    expect(salad.steps[19]).toBe('You can keep the Japanese Pasta Salad for up to 2–3 days in the refrigerator.');
+    expect(salad.source).toEqual({
+      url: 'https://www.justonecookbook.com/japanese-macaroni-salad/',
+      label: 'https://www.justonecookbook.com/japanese-macaroni-salad/',
+      detail: 'Just One Cookbook, Namiko Hirasawa Chen',
+    });
+    expect(salad.video).toBeNull();
+    expect(salad.historyMarkdown).toBe('');
+
     const miso = load('creamy-miso-chicken');
     expect(miso.title).toBe('Creamy Miso Chicken');
     expect(miso.dateSaved).toBe('2026-12-29');
