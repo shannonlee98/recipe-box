@@ -4,11 +4,13 @@ test('browse, search, filter, and read a recipe on a phone viewport', async ({ p
   await page.goto('./');
   await expect(page.getByText('Bunny Bistro')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Baked Whole Salmon' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Creamy Miso Chicken' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Creamy Mushroom Chicken' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Apple Crumble with Julia Collin Davison' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Banana Bread' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Earthquake Cheese Bread' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No-Knead Focaccia' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Japanese Pasta Salad' })).toBeVisible();
 
   await page.getByPlaceholder('Search recipes...').fill('Ghirardelli');
   await expect(page.getByRole('heading', { name: 'Banana Bread' })).toBeVisible();
@@ -32,6 +34,49 @@ test('browse, search, filter, and read a recipe on a phone viewport', async ({ p
   await expect(page.getByText('Added 300g halved cherry tomatoes and basil')).toBeVisible();
   await page.getByText('History').click();
   await expect(page.getByText('Original version (as from the source, saved 2026-12-10)')).toBeVisible();
+});
+
+test('shows japanese pasta salad with chill time and no history', async ({ page }) => {
+  await page.goto('./#/recipe/japanese-pasta-salad');
+  await expect(page.getByRole('heading', { name: 'Japanese Pasta Salad' })).toBeVisible();
+  await expect(page.getByText('Fusilli salad with cucumber, ham, egg, and Kewpie mayonnaise.')).toBeVisible();
+  await expect(page.getByText('4 (as side dish)')).toBeVisible();
+  await expect(page.getByText('1 hr')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'For the Pasta' })).toBeVisible();
+  await expect(page.getByText('113g uncooked fusilli', { exact: true })).toBeVisible();
+  await expect(page.getByText('100g frozen salted edamame', { exact: true })).toBeVisible();
+  await expect(page.getByText('You can keep the Japanese Pasta Salad for up to 2–3 days in the refrigerator.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Just One Cookbook, Namiko Hirasawa Chen' })).toHaveAttribute(
+    'href',
+    'https://www.justonecookbook.com/japanese-macaroni-salad/',
+  );
+  await expect(page.getByText('Video', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('History')).toHaveCount(0);
+  await expect(page.getByText('not given')).toHaveCount(0);
+  await expect(page.getByText('Japanese Macaroni Salad')).toHaveCount(0);
+});
+
+test('shows creamy miso chicken with source, video, and times', async ({ page }) => {
+  await page.goto('./#/recipe/creamy-miso-chicken');
+  await expect(page.getByRole('heading', { name: 'Creamy Miso Chicken' })).toBeVisible();
+  await expect(page.getByText('Creamy miso garlic chicken with mushrooms and parmesan, all in one pan.')).toBeVisible();
+  await expect(page.getByText('3–4 green onions', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Marinade' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Miso Mixture' })).toBeVisible();
+  await expect(page.getByText('Servings')).toBeVisible();
+  await expect(page.getByText('10 min')).toBeVisible();
+  await expect(page.getByText('20 min')).toBeVisible();
+  await expect(page.getByText('30 min')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Creamy Miso Chicken' })).toHaveAttribute(
+    'href',
+    'https://aaronandclaire.com/creamy-miso-chicken/',
+  );
+  await expect(
+    page.getByRole('link', { name: 'One-Pan Creamy MISO Garlic Chicken That Will Change Your LIFE! 🔥' }),
+  ).toHaveAttribute('href', 'https://youtu.be/yF1E6oTmzYw');
+  await expect(page.getByText('History')).toHaveCount(0);
+  await expect(page.getByText('not given')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Notes' })).toHaveCount(0);
 });
 
 test('shows creamy mushroom chicken without missing fields or history', async ({ page }) => {
