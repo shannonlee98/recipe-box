@@ -10,7 +10,35 @@ function load(id: string): Recipe {
 }
 
 describe('imported recipes', () => {
-  it('keeps all six recipes with verbatim cooking details', () => {
+  it('keeps all seven recipes with verbatim cooking details', () => {
+    const miso = load('creamy-miso-chicken');
+    expect(miso.title).toBe('Creamy Miso Chicken');
+    expect(miso.dateSaved).toBe('2026-12-29');
+    expect(miso.servings).toBe('4');
+    expect(miso.prepTime).toBe('10 min');
+    expect(miso.cookTime).toBe('20 min');
+    expect(miso.totalTime).toBe('30 min');
+    expect(miso.tags).toEqual(['chicken', 'miso', 'garlic', 'mushroom', 'creamy', 'parmesan', 'one pan', 'dinner', 'main']);
+    expect(miso.ingredientGroups.map((group) => group.name)).toEqual(['', 'Marinade', 'Miso Mixture']);
+    expect(miso.ingredientGroups[0].items).toContain('3–4 green onions');
+    expect(miso.ingredientGroups[0].items).toHaveLength(12);
+    expect(miso.steps).toHaveLength(9);
+    expect(miso.steps[8]).toBe(
+      'Garnish with the green parts of the green onions and serve with your favorite pasta, bread, or rice. Enjoy!',
+    );
+    expect(miso.source).toEqual({
+      url: 'https://aaronandclaire.com/creamy-miso-chicken/',
+      label: 'Creamy Miso Chicken',
+      detail: 'Aaron and Claire',
+    });
+    expect(miso.video).toEqual({
+      url: 'https://youtu.be/yF1E6oTmzYw',
+      label: 'One-Pan Creamy MISO Garlic Chicken That Will Change Your LIFE! 🔥',
+      detail: 'YouTube, Aaron and Claire',
+    });
+    expect(miso.historyMarkdown).toBe('');
+    expect(miso.notes).toBe('');
+
     const chicken = load('creamy-mushroom-chicken');
     expect(chicken.title).toBe('Creamy Mushroom Chicken');
     expect(chicken.dateSaved).toBe('2026-12-29');
