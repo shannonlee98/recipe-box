@@ -123,8 +123,9 @@ test('shows baked whole salmon without missing fields, a source link, or history
   await expect(page.getByText('15 min (+/- depending on thickness of fillet)')).toBeVisible();
   await expect(page.getByText('1 whole Norwegian salmon fillet, pin bones removed (from NTUC; ask them to remove all the pin bones)')).toBeVisible();
   await expect(page.getByText('Got my whole Norwegian salmon fillet from NTUC and asked them to remove all the pin bones.')).toBeVisible();
-  await expect(page.getByText("Shannon's own recipe (pasted by Shannon)")).toBeVisible();
-  await expect(page.getByRole('link', { name: "Shannon's own recipe (pasted by Shannon)" })).toHaveCount(0);
+  await expect(page.getByText("Auntie Adeline's recipe")).toBeVisible();
+  await expect(page.getByRole('link', { name: "Auntie Adeline's recipe" })).toHaveCount(0);
+  await expect(page.getByText("Shannon's own recipe (pasted by Shannon)")).toHaveCount(0);
   await expect(page.getByText('Servings', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Prep', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Total', { exact: true })).toHaveCount(0);

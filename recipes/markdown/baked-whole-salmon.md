@@ -1,6 +1,6 @@
 # Baked Whole Salmon
 
-- **Source:** Shannon's own recipe (pasted by Shannon)
+- **Source:** Auntie Adeline's recipe
 - **Date saved:** 2026-12-29
 - **Tags:** salmon, fish, seafood, baked, lemon, garlic butter, main
 - **Cook time:** 15 min (+/- depending on thickness of fillet)

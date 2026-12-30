@@ -129,7 +129,7 @@ describe('imported recipes', () => {
     expect(salmon.notes).toBe('Got my whole Norwegian salmon fillet from NTUC and asked them to remove all the pin bones.');
     expect(salmon.source).toEqual({
       url: '',
-      label: "Shannon's own recipe (pasted by Shannon)",
+      label: "Auntie Adeline's recipe",
       detail: '',
     });
     expect(salmon.video).toBeNull();
