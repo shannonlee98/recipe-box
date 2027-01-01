@@ -10,7 +10,45 @@ function load(id: string): Recipe {
 }
 
 describe('imported recipes', () => {
-  it('keeps all eight recipes with verbatim cooking details', () => {
+  it('keeps all nine recipes with verbatim cooking details', () => {
+    const sando = load('7-eleven-japan-inspired-egg-sando');
+    expect(sando.title).toBe('7-Eleven Japan-Inspired Egg Sando');
+    expect(sando.dateSaved).toBe('2027-01-01');
+    expect(sando.servings).toBe('Makes two sandwiches');
+    expect(sando.tags).toEqual([
+      'tamago sando',
+      'egg sandwich',
+      'egg salad',
+      'japanese',
+      'kewpie mayo',
+      'shokupan',
+      'snack',
+    ]);
+    expect(sando.ingredientGroups[0].items).toEqual([
+      '4 eggs',
+      '¼ cup Kewpie mayo (start with 2 tbsp and mix to taste)',
+      '½ tsp fine sugar (optional)',
+      '¼ tsp fine salt',
+      '½ tsp ground black pepper',
+      '1 tbsp butter, at room temperature',
+      '4 slices soft white bread (preferably shokupan)',
+    ]);
+    expect(sando.steps).toHaveLength(8);
+    expect(sando.steps[4]).toBe('Finely mince the egg whites.');
+    expect(sando.steps[7]).toBe('Cut sandwiches diagonally in half and serve.');
+    expect(sando.source).toEqual({
+      url: 'https://www.8days.sg/eatanddrink/recipes/japanese-7-eleven-tamago-sando-recipe-creamy-egg-sandwich-856171',
+      label: "Craving Japan's Supremely Creamy 7-Eleven Tamago Sando? Try This",
+      detail: '8days, Annette Tan',
+    });
+    expect(sando.video).toBeNull();
+    expect(sando.historyMarkdown).toBe('');
+    expect(sando.notes).toBe('');
+    expect(sando.photo).toBeUndefined();
+    expect(isPresent(sando.prepTime)).toBe(false);
+    expect(isPresent(sando.cookTime)).toBe(false);
+    expect(isPresent(sando.totalTime)).toBe(false);
+
     const salad = load('japanese-pasta-salad');
     expect(salad.title).toBe('Japanese Pasta Salad');
     expect(salad.dateSaved).toBe('2026-12-29');

@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 test('browse, search, filter, and read a recipe on a phone viewport', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByText('Bunny Bistro')).toBeVisible();
+  await expect(page.getByRole('heading', { name: '7-Eleven Japan-Inspired Egg Sando' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Baked Whole Salmon' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Creamy Miso Chicken' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Creamy Mushroom Chicken' })).toBeVisible();
@@ -54,6 +55,34 @@ test('shows japanese pasta salad with chill time and no history', async ({ page 
   await expect(page.getByText('History')).toHaveCount(0);
   await expect(page.getByText('not given')).toHaveCount(0);
   await expect(page.getByText('Japanese Macaroni Salad')).toHaveCount(0);
+});
+
+test('shows 7-eleven japan-inspired egg sando with source and no times, video, or history', async ({ page }) => {
+  await page.goto('./#/recipe/7-eleven-japan-inspired-egg-sando');
+  await expect(page.getByRole('heading', { name: '7-Eleven Japan-Inspired Egg Sando' })).toBeVisible();
+  await expect(page.getByText("Creamy egg salad on soft shokupan, inspired by Japan's 7-Eleven sando.")).toBeVisible();
+  await expect(page.getByText('Makes two sandwiches')).toBeVisible();
+  await expect(page.getByText('¼ cup Kewpie mayo (start with 2 tbsp and mix to taste)', { exact: true })).toBeVisible();
+  await expect(page.getByText('½ tsp fine sugar (optional)', { exact: true })).toBeVisible();
+  await expect(page.getByText('¼ tsp fine salt', { exact: true })).toBeVisible();
+  await expect(page.locator('.step-list').getByText('Finely mince the egg whites.', { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: "Craving Japan's Supremely Creamy 7-Eleven Tamago Sando? Try This" }),
+  ).toHaveAttribute(
+    'href',
+    'https://www.8days.sg/eatanddrink/recipes/japanese-7-eleven-tamago-sando-recipe-creamy-egg-sandwich-856171',
+  );
+  await expect(page.getByText('8days, Annette Tan')).toBeVisible();
+  await expect(page.locator('img.detail-art')).toHaveAttribute('src', /art\/7-eleven-japan-inspired-egg-sando\.png$/);
+  await expect(page.locator('img.detail-photo')).toHaveCount(0);
+  await expect(page.getByText('Prep', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Cook', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Total', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Video', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('History')).toHaveCount(0);
+  await expect(page.getByText('not given')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Notes' })).toHaveCount(0);
+  await expect(page.getByText('Finely mince three egg whites')).toHaveCount(0);
 });
 
 test('shows creamy miso chicken with source, video, and times', async ({ page }) => {
