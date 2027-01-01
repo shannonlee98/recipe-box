@@ -1,4 +1,5 @@
 const RECIPE_ART: Record<string, string> = {
+  '7-eleven-japan-inspired-egg-sando': 'art/7-eleven-japan-inspired-egg-sando.png',
   'apple-crumble-with-julia-collin-davison': 'art/apple-crumble.png',
   'baked-whole-salmon': 'art/baked-whole-salmon.png',
   'creamy-miso-chicken': 'art/creamy-miso-chicken.png',
@@ -10,6 +11,7 @@ const RECIPE_ART: Record<string, string> = {
 };
 
 const RECIPE_BLURBS: Record<string, string> = {
+  '7-eleven-japan-inspired-egg-sando': "Creamy egg salad on soft shokupan, inspired by Japan's 7-Eleven sando.",
   'apple-crumble-with-julia-collin-davison': 'Warm apples with a buttery, crumbly topping.',
   'baked-whole-salmon': 'Garlic butter, lemon, and a whole fillet straight from the oven.',
   'creamy-miso-chicken': 'Creamy miso garlic chicken with mushrooms and parmesan, all in one pan.',
